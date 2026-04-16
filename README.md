@@ -25,8 +25,8 @@ Deploy [Hermes Agent](https://github.com/NousResearch/hermes-agent) — the self
 **1. Clone this repo and Hermes itself:**
 
 ```bash
-git clone https://github.com/superfly/hermes-agent-flyio.git
-cd hermes-agent-flyio
+git clone https://github.com/fly-apps/hermes-flyio.git
+cd hermes-flyio
 git clone https://github.com/NousResearch/hermes-agent.git
 ```
 
