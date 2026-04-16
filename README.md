@@ -96,6 +96,8 @@ fly ssh console --pty --app $APP -C "hermes setup"
 
 Restart the gateway so it picks up the new config:
 
+> **Note:** At the end of setup, Hermes asks "Do you want to restart the gateway?" — you can say yes, but **you still need to run `fly apps restart` below.** That prompt restarts the gateway *process inside the SSH session*, which ends when your SSH session closes. `fly apps restart` restarts the actual Machine so the gateway comes up fresh with your new config.
+
 ```bash
 fly apps restart $APP
 ```
