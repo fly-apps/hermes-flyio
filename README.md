@@ -173,6 +173,31 @@ fly ssh console --pty --app $APP -C "hermes"
 
 Exit with `/quit`. The TUI and the gateway share the same `/opt/data` volume, so memories, skills, and session history are unified — a conversation you start over SSH shows up in your history the same as one you had over Telegram.
 
+## Optional plugins
+
+Hermes plugins work on Fly the same way they do locally: install the plugin in
+the running Machine, store any required secrets with `fly secrets`, then restart
+the app so the gateway process reloads the toolset.
+
+For example, [Hermes Tweet](https://github.com/Xquik-dev/hermes-tweet) adds an
+X/Twitter toolset for tweet search, account reads, trends, reply reads, and
+action-gated posting workflows:
+
+```bash
+fly secrets set XQUIK_API_KEY=xq-your-key-here --app $APP
+fly ssh console --pty --app $APP -C "hermes plugins install Xquik-dev/hermes-tweet --enable"
+fly apps restart $APP
+```
+
+Keep write-capable workflows gated unless you explicitly need them:
+
+```bash
+fly secrets set HERMES_TWEET_ENABLE_ACTIONS=false --app $APP
+```
+
+After restart, use `hermes tools list` over SSH or ask your messaging bot to
+search tweets with the `hermes-tweet` toolset.
+
 ## Scaling
 
 `shared-cpu-2x` / 2 GB is fine for one person and a few platforms. Heavy skill execution, Playwright browsing, or RL work wants more:
