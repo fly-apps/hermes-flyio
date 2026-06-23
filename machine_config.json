@@ -1,0 +1,13 @@
+{
+  "containers": [
+    {
+      "name": "hermes",
+      "image": "nousresearch/hermes-agent:latest",
+      "cmd": ["gateway", "run"],
+      "secrets": [
+        { "env_var": "OPENROUTER_API_KEY" },
+        { "env_var": "GH_TOKEN" }
+      ]
+    }
+  ]
+}
