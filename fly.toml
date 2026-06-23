@@ -1,6 +1,7 @@
 # Fly.io app names are globally unique — pick your own
 app = "my-hermes"
 primary_region = "sjc"
+machine_config = "machine_config.json"
 
 [build]
   dockerfile = "Dockerfile"
@@ -33,3 +34,5 @@ primary_region = "sjc"
 [[vm]]
   size = "shared-cpu-2x"
   memory = "2gb"
+
+

@@ -235,6 +235,8 @@ Secrets always via `fly secrets set` (never committed). Non-secret tunables live
 
 Full list: [Hermes environment variables reference](https://hermes-agent.nousresearch.com/docs/reference/environment-variables).
 
+Update machine_config.json to inject secrets set with `fly secrets` into the container.
+
 ## How it works
 
 `fly deploy hermes-agent/` builds upstream's Dockerfile with the cloned Hermes repo as the build context. Before deploying, `fly.toml` and a short `Dockerfile.append` are copied in. The append does two things:
